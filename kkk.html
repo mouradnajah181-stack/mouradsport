@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبورت لايف - وجهتك الرياضية الأولى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #004e89;
+            --accent: #1a659e;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --gradient-1: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            --gradient-2: linear-gradient(135deg, #004e89 0%, #1a659e 100%);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 5%;
+            background: rgba(2, 6, 23, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .logo i {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-1);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 5% 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 78, 137, 0.15) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        /* Live Score Ticker */
+        .live-ticker {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .ticker-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .pulse {
+            width: 10px;
+            height: 10px;
+            background: var(--danger);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .ticker-matches {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .match-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            min-width: 280px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .match-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .match-league {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .match-teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .team {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+        }
+
+        .team-logo {
+            width: 30px;
+            height: 30px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .match-score {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .match-time {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* ===== HERO IMAGE ===== */
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem;
+            background: linear-gradient(transparent, rgba(2, 6, 23, 0.9));
+        }
+
+        .stat-row {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        /* Floating elements */
+        .float-card {
+            position: absolute;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-card-1 {
+            top: 10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .float-card-2 {
+            bottom: 20%;
+            right: -5%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 107, 53, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(0, 78, 137, 0.05), transparent);
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            transition: all 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .stat-box i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .stat-box .number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-box .label {
+            color: var(--gray);
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== MATCHES SECTION ===== */
+        .matches-section {
+            padding: 6rem 5%;
+        }
+
+        .matches-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .matches-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--gray);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .match-box {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .match-box:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .match-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .status-live {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .status-upcoming {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .match-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-team {
+            text-align: center;
+            flex: 1;
+        }
+
+        .match-team img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-2);
+            margin-bottom: 0.5rem;
+            object-fit: cover;
+        }
+
+        .match-team-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .match-vs {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            padding: 0 1rem;
+        }
+
+        .match-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        /* ===== NEWS SECTION ===== */
+        .news-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(255, 107, 53, 0.03), transparent);
+        }
+
+        .news-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .news-main {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            border-color: var(--primary);
+            transform: translateX(-10px);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 100%;
+            min-height: 200px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .news-category {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+
+        .news-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .news-excerpt {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .news-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .news-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .trending-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .trending-card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trending-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+
+        .trending-item:hover {
+            padding-right: 10px;
+            color: var(--primary);
+        }
+
+        .trending-num {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            opacity: 0.5;
+        }
+
+        .trending-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+            padding-right: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .matches-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-card {
+                grid-template-columns: 1fr;
+            }
+
+            .news-image {
+                height: 200px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--dark);
+            z-index: 2000;
+            padding: 2rem;
+            transition: right 0.3s ease;
+            border-left: 1px solid var(--glass-border);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-menu-links {
+            list-style: none;
+        }
+
+        .mobile-menu-links li {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-menu-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: block;
+            padding: 0.5rem 0;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1500;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-futbol"></i>
+                سبورت لايف
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#matches">المباريات</a></li>
+                <li><a href="#news">الأخبار</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#stats">الإحصائيات</a></li>
+            </ul>
+            <a href="#" class="nav-cta">تسجيل الدخول</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-menu-links">
+            <li><a href="#home" onclick="toggleMenu()">الرئيسية</a></li>
+            <li><a href="#matches" onclick="toggleMenu()">المباريات</a></li>
+            <li><a href="#news" onclick="toggleMenu()">الأخبار</a></li>
+            <li><a href="#features" onclick="toggleMenu()">المميزات</a></li>
+            <li><a href="#stats" onclick="toggleMenu()">الإحصائيات</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-text fade-in">
+                <h1>اكتشف عالم <span>الرياضة</span> بأسلوب جديد</h1>
+                <p>تابع آخر المباريات، الإحصائيات الحية، والأخبار العاجلة في مكان واحد. تجربة رياضية لا مثيل لها.</p>
+                <div class="hero-buttons">
+                    <a href="#matches" class="btn-primary">
+                        <i class="fas fa-play"></i>
+                        شاهد المباريات
+                    </a>
+                    <a href="#features" class="btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        تعرف أكثر
+                    </a>
+                </div>
+
+                <!-- Live Ticker -->
+                <div class="live-ticker fade-in">
+                    <div class="ticker-header">
+                        <div class="pulse"></div>
+                        <span>مباريات مباشرة</span>
+                    </div>
+                    <div class="ticker-matches">
+                        <div class="match-card">
+                            <div class="match-league">دوري أبطال أوروبا</div>
+                            <div class="match-teams">
+                                <div class="team">
+                                    <div class="team-logo">ري</div>
+                                    ريال مدريد
+                                </div>
+                                <div class="match-score">2 - 1</div>
+                                <div class="team">
+                                    <div class="team-logo">س</div>
+                                    سيتي
+                                </div>
+                            </div>
+                            <div class="match-time">الدقيقة 78</div>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-league">الدوري الإنجليزي</div>
+                            <div class="match-teams">
+                                <div class="team">
+                                    <div class="team-logo">ل</div>
+                                    ليفربول
+                                </div>
+                                <div class="match-score">3 - 0</div>
+                                <div class="team">
+                                    <div class="team-logo">أ</div>
+                                    أرسنال
+                                </div>
+                            </div>
+                            <div class="match-time">الدقيقة 65</div>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-league">الدوري الإسباني</div>
+                            <div class="match-teams">
+                                <div class="team">
+                                    <div class="team-logo">ب</div>
+                                    برشلونة
+                                </div>
+                                <div class="match-score">1 - 1</div>
+                                <div class="team">
+                                    <div class="team-logo">أ</div>
+                                    أتلتيكو
+                                </div>
+                            </div>
+                            <div class="match-time">الدقيقة 45+2</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual fade-in">
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800&h=600&fit=crop" alt="Sports" class="hero-image">
+                    <div class="hero-overlay">
+                        <div class="stat-row">
+                            <div class="stat-item">
+                                <div class="stat-number">50K+</div>
+                                <div class="stat-label">متابع</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">1.2M</div>
+                                <div class="stat-label">مشاهدة</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">99%</div>
+                                <div class="stat-label">رضا</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="float-card float-card-1">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <i class="fas fa-trophy" style="font-size: 2rem; color: var(--primary);"></i>
+                        <div>
+                            <div style="font-weight: 800;">الهداف الأول</div>
+                            <div style="color: var(--gray); font-size: 0.875rem;">24 هدف هذا الموسم</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="float-card float-card-2">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <i class="fas fa-fire" style="font-size: 2rem; color: var(--danger);"></i>
+                        <div>
+                            <div style="font-weight: 800;">مباراة ساخنة</div>
+                            <div style="color: var(--gray); font-size: 0.875rem;">تبدأ بعد 30 دقيقة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" id="stats">
+        <div class="stats-container">
+            <div class="stat-box fade-in">
+                <i class="fas fa-users"></i>
+                <div class="number" data-target="150000">0</div>
+                <div class="label">مستخدم نشط</div>
+            </div>
+            <div class="stat-box fade-in">
+                <i class="fas fa-futbol"></i>
+                <div class="number" data-target="5000">0</div>
+                <div class="label">مباراة مغطاة</div>
+            </div>
+            <div class="stat-box fade-in">
+                <i class="fas fa-globe"></i>
+                <div class="number" data-target="120">0</div>
+                <div class="label">دولة</div>
+            </div>
+            <div class="stat-box fade-in">
+                <i class="fas fa-star"></i>
+                <div class="number" data-target="4.9">0</div>
+                <div class="label">تقييم التطبيق</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header fade-in">
+            <div class="section-tag">لماذا نحن؟</div>
+            <h2 class="section-title">مميزات تجعلنا مختلفين</h2>
+            <p class="section-subtitle">نوفر لك كل ما تحتاجه لمتابعة عالم الرياضة باحترافية</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>تحديثات فورية</h3>
+                <p>احصل على نتائج المباريات لحظة بلحظة مع إشعارات فورية للأهداف والبطاقات والتبديلات.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>إحصائيات متقدمة</h3>
+                <p>تحليلات عميقة للاعبين والفرق مع رسوم بيانية تفاعلية ومقارنات أداء.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>ملخصات الفيديو</h3>
+                <p>شاهد أهم اللحظات والأهداف بجودة عالية مع تعليق احترافي.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>جدول مباريات ذكي</h3>
+                <p>تقويم تفاعلي مع تذكيرات قبل المباريات وتصفية حسب الفرق المفضلة.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <h3>أخبار عاجلة</h3>
+                <p>تغطية شاملة لآخر الأخبار الرياضية من مصادر موثوقة حول العالم.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>تطبيق موبايل</h3>
+                <p>تجربة سلسة على جميع الأجهزة مع وضع داكن وإشعارات مخصصة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Matches Section -->
+    <section class="matches-section" id="matches">
+        <div class="matches-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">المباريات</div>
+                <h2 class="section-title">مباريات اليوم</h2>
+                <p class="section-subtitle">تابع أهم المباريات من مختلف الدوريات العالمية</p>
+            </div>
+            <div class="matches-tabs fade-in">
+                <button class="tab-btn active" onclick="filterMatches('all')">الكل</button>
+                <button class="tab-btn" onclick="filterMatches('live')">مباشر</button>
+                <button class="tab-btn" onclick="filterMatches('upcoming')">قادمة</button>
+            </div>
+            <div class="matches-grid" id="matchesGrid">
+                <div class="match-box fade-in" data-category="live">
+                    <div class="match-header">
+                        <div class="match-status status-live">
+                            <div class="pulse"></div>
+                            مباشر
+                        </div>
+                        <span style="color: var(--gray); font-size: 0.875rem;">دوري أبطال أوروبا</span>
+                    </div>
+                    <div class="match-body">
+                        <div class="match-team">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0565c6a?w=100&h=100&fit=crop" alt="Team">
+                            <div class="match-team-name">ريال مدريد</div>
+                        </div>
+                        <div class="match-vs">2 - 1</div>
+                        <div class="match-team">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0565c6a?w=100&h=100&fit=crop" alt="Team">
+                            <div class="match-team-name">مانشستر سيتي</div>
+                        </div>
+                    </div>
+                    <div class="match-footer">
+                        <span><i class="fas fa-clock"></i> الدقيقة 78</span>
+                        <span><i class="fas fa-map-marker-alt"></i> سانتياغو برنابيو</span>
+                    </div>
+                </div>
+                <div class="match-box fade-in" data-category="live">
+                    <div class="match-header">
+                        <div class="match-status status-live">
+                            <div class="pulse"></div>
+                            مباشر
+                        </div>
+                        <span style="color: var(--gray); font-size: 0.875rem;">الدوري الإنجليزي</span>
+                    </div>
+                    <div class="match-body">
+                        <div class="match-team">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0565c6a?w=100&h=100&fit=crop" alt="Team">
+                            <div class="match-team-name">ليفربول</div>
+                        </div>
+                        <div class="match-vs">3 - 0</div>
+                        <div class="match-team">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0565c6a?w=100&h=100&fit=crop" alt="Team">
+                            <div class="match-team-name">أرسنال</div>
+                        </div>
+                    </div>
+                    <div class="match-footer">
+                        <span><i class="fas fa-clock"></i> الدقيقة 65</span>
+                        <span><i class="fas fa-map-marker-alt"></i> أنفيلد</span>
+                    </div>
+                </div>
+                <div class="match-box fade-in" data-category="upcoming">
+                    <div class="match-header">
+                        <div class="match-status status-upcoming">
+                            <i class="fas fa-calendar" style="margin-left: 0.5rem;"></i>
+                            قادمة
+                        </div>
+                        <span style="color: var(--gray); font-size: 0.875rem;">الدوري الإسباني</span>
+                    </div>
+                    <div class="match-body">
+                        <div class="match-team">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0565c6a?w=100&h=100&fit=crop" alt="Team">
+                            <div class="match-team-name">برشلونة</div>
+                        </div>
+                        <div class="match-vs">VS</div>
+                        <div class="match-team">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0565c6a?w=100&h=100&fit=crop" alt="Team">
+                            <div class="match-team-name">أتلتيكو مدريد</div>
+                        </div>
+                    </div>
+                    <div class="match-footer">
+                        <span><i class="fas fa-clock"></i> 22:00</span>
+                        <span><i class="fas fa-map-marker-alt"></i> كامب نو</span>
+                    </div>
+                </div>
+                <div class="match-box fade-in" data-category="upcoming">
+                    <div class="match-header">
+                        <div class="match-status status-upcoming">
+                            <i class="fas fa-calendar" style="margin-left: 0.5rem;"></i>
+                            قادمة
+                        </div>
+                        <span style="color: var(--gray); font-size: 0.875rem;">الدوري الإيطالي</span>
+                    </div>
+                    <div class="match-body">
+                        <div class="match-team">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0565c6a?w=100&h=100&fit=crop" alt="Team">
+                            <div class="match-team-name">يوفنتوس</div>
+                        </div>
+                        <div class="match-vs">VS</div>
+                        <div class="match-team">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0565c6a?w=100&h=100&fit=crop" alt="Team">
+                            <div class="match-team-name">إنتر ميلان</div>
+                        </div>
+                    </div>
+                    <div class="match-footer">
+                        <span><i class="fas fa-clock"></i> 21:45</span>
+                        <span><i class="fas fa-map-marker-alt"></i> أليانز ستاديوم</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section" id="news">
+        <div class="news-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">الأخبار</div>
+                <h2 class="section-title">آخر الأخبار الرياضية</h2>
+                <p class="section-subtitle">تغطية شاملة لأهم الأحداث الرياضية</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-main">
+                    <article class="news-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&h=400&fit=crop" alt="News" class="news-image">
+                        <div class="news-content">
+                            <span class="news-category">كرة القدم</span>
+                            <h3 class="news-title">ريال مدريد يتأهل لنصف نهائي دوري الأبطال بعد مباراة مثيرة</h3>
+                            <p class="news-excerpt">نجح فريق ريال مدريد في تحقيق فوز صعب على مانشستر سيتي بنتيجة 2-1 في مباراة شهدت إثارة كبيرة حتى الدقائق الأخيرة...</p>
+                            <div class="news-meta">
+                                <span><i class="fas fa-clock"></i> منذ ساعتين</span>
+                                <span><i class="fas fa-eye"></i> 12.5K مشاهدة</span>
+                                <span><i class="fas fa-comment"></i> 234 تعليق</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="news-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&h=400&fit=crop" alt="News" class="news-image">
+                        <div class="news-content">
+                            <span class="news-category">تنس</span>
+                            <h3 class="news-title">نوفاك دجوكوفيتش يفوز ببطولة ويمبلدون للمرة الثامنة</h3>
+                            <p class="news-excerpt">توج الصربي نوفاك دجوكوفيتش بلقب بطولة ويمبلدون للتنس بعد فوزه في المباراة النهائية بأداء استثنائي...</p>
+                            <div class="news-meta">
+                                <span><i class="fas fa-clock"></i> منذ 5 ساعات</span>
+                                <span><i class="fas fa-eye"></i> 8.2K مشاهدة</span>
+                                <span><i class="fas fa-comment"></i> 156 تعليق</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="news-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?w=600&h=400&fit=crop" alt="News" class="news-image">
+                        <div class="news-content">
+                            <span class="news-category">كرة السلة</span>
+                            <h3 class="news-title">ليكرز يتعاقد مع نجم جديد لتعزيز صفوف الفريق</h3>
+                            <p class="news-excerpt">أعلن نادي لوس أنجلوس ليكرز عن تعاقده مع لاعب جديد في صفقة انتقال كبيرة تهدف إلى تعزيز chances الفريق في الموسم المقبل...</p>
+                            <div class="news-meta">
+                                <span><i class="fas fa-clock"></i> منذ 8 ساعات</span>
+                                <span><i class="fas fa-eye"></i> 15.1K مشاهدة</span>
+                                <span><i class="fas fa-comment"></i> 412 تعليق</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="news-sidebar">
+                    <div class="trending-card fade-in">
+                        <h3><i class="fas fa-fire" style="color: var(--primary);"></i> الأكثر قراءة</h3>
+                        <div class="trending-item">
+                            <div class="trending-num">01</div>
+                            <div class="trending-text">ميسي يعلن عن مستقبله مع إنتر ميامي</div>
+                        </div>
+                        <div class="trending-item">
+                            <div class="trending-num">02</div>
+                            <div class="trending-text">مانشستر يونايتد يتعاقد مع مدرب جديد</div>
+                        </div>
+                        <div class="trending-item">
+                            <div class="trending-num">03</div>
+                            <div class="trending-text">صفقة انتقال تاريخية في سوق الانتقالات</div>
+                        </div>
+                        <div class="trending-item">
+                            <div class="trending-num">04</div>
+                            <div class="trending-text">تأهل المنتخب الوطني لنهائيات كأس العالم</div>
+                        </div>
+                        <div class="trending-item">
+                            <div class="trending-num">05</div>
+                            <div class="trending-text">إصابة نجم الفريق تبعده لمدة شهرين</div>
+                        </div>
+                    </div>
+                    <div class="trending-card fade-in" style="background: var(--gradient-2); border: none;">
+                        <h3 style="color: white;"><i class="fas fa-bell"></i> اشترك في النشرة</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin: 1rem 0; line-height: 1.7;">احصل على آخر الأخبار والنتائج مباشرة على بريدك الإلكتروني</p>
+                        <input type="email" placeholder="بريدك الإلكتروني" style="width: 100%; padding: 0.75rem; border-radius: 10px; border: none; margin-bottom: 1rem; font-family: 'Tajawal';">
+                        <button style="width: 100%; padding: 0.75rem; border-radius: 10px; border: none; background: var(--gradient-1); color: white; font-family: 'Tajawal'; font-weight: 700; cursor: pointer;">اشترك الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fas fa-futbol"></i>
+                    سبورت لايف
+                </a>
+                <p>منصتك الشاملة لمتابعة عالم الرياضة. نقدم لك آخر الأخبار، النتائج الحية، والإحصائيات المتقدمة في مكان واحد.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>الأقسام</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> كرة القدم</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> كرة السلة</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> التنس</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الفورمولا 1</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الملاكمة</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>الدوريات</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الدوري الإنجليزي</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الدوري الإسباني</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> الدوري الإيطالي</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> دوري أبطال أوروبا</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> كأس العالم</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>عن الموقع</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الخصوصية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> شروط الاستخدام</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> وظائف</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة © 2026 سبورت لايف</p>
+            <p>صنع بحب <i class="fas fa-heart" style="color: var(--danger);"></i> لفريق سبورت لايف</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Counter animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseFloat(entry.target.dataset.target);
+                    const isDecimal = target % 1 !== 0;
+                    const duration = 2000;
+                    const start = 0;
+                    const increment = target / (duration / 16);
+                    let current = start;
+
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            entry.target.textContent = isDecimal ? target.toFixed(1) : target.toLocaleString() + '+';
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = isDecimal ? current.toFixed(1) : Math.floor(current).toLocaleString();
+                        }
+                    }, 16);
+
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.number').forEach(el => counterObserver.observe(el));
+
+        // Match filtering
+        function filterMatches(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            const matches = document.querySelectorAll('.match-box');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            matches.forEach(match => {
+                if (category === 'all' || match.dataset.category === category) {
+                    match.style.display = 'block';
+                    setTimeout(() => match.style.opacity = '1', 10);
+                } else {
+                    match.style.opacity = '0';
+                    setTimeout(() => match.style.display = 'none', 300);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
